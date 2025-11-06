@@ -1,0 +1,14 @@
+image:
+  name: ghcr.io/dask/dask-kubernetes-operator
+  tag: "2025.7.0"
+rbac:
+  cluster: false
+podSecurityContext:
+  runAsUser: null
+  runAsGroup: null
+  runAsNonRoot: false
+securityContext:
+  runAsUser: null
+  runAsGroup: null
+  runAsNonRoot: false
+kopfArgs: ["--namespace=dask"]

@@ -1,0 +1,13 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: dask-rest
+  namespace: dask
+spec:
+  to:
+    kind: Service
+    name: dask-rest
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge

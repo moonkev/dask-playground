@@ -1,0 +1,25 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dask-rest
+  namespace: dask
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dask-rest
+  template:
+    metadata:
+      labels:
+        app: dask-rest
+    spec:
+      containers:
+        - name: dask-rest
+          image: phantom.sol.lan:5000/dask-rest:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DASK_SCHEDULER
+              value: tcp://dask-playground-cluster-scheduler:8786
+          ports:
+            - containerPort: 8000

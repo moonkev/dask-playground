@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dask-rest-ingress
+spec:
+  ingressClassName: openshift-default
+  rules:
+    - host: dask-rest.dask.apps.okd.sol.lan
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dask-rest
+                port:
+                  number: 8000
